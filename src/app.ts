@@ -1,6 +1,6 @@
 import express from "express";
 import "dotenv/config";
-
+import cors from "cors";
 import path from "path";
 import router from "./router";
 import routerAdmin from "./router-admin";
@@ -23,6 +23,12 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan(MORGAN_FORMAT));
+app.use(
+  cors({
+    origin: process.env.CLIENT_ORIGIN || true,
+    credentials: true,
+  }),
+);
 /* 2.sessions */
 
 app.use(

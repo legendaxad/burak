@@ -12,6 +12,7 @@ import MemberService from "../model/Member.service";
 import Errors, { HttpCode, Message } from "../libs/Error";
 import AuthService from "../model/Auth.service";
 import { AUTH_TIMER } from "../libs/config";
+import { extractAccessToken } from "../libs/utils/auth-token";
 const memberService = new MemberService();
 const authService = new AuthService();
 //React
@@ -114,7 +115,7 @@ memberController.verifyAuth = async (
   next: NextFunction,
 ) => {
   try {
-    const token = req.cookies["accessToken"];
+    const token = extractAccessToken(req);
     if (token) req.member = await authService.checkAuth(token);
     if (!req.member)
       throw new Errors(HttpCode.UNAUTHORIZED, Message.NOT_AUTHENTICATED);
@@ -134,7 +135,7 @@ memberController.retrieveAuth = async (
   next: NextFunction,
 ) => {
   try {
-    const token = req.cookies["accessToken"];
+    const token = extractAccessToken(req);
     if (token) req.member = await authService.checkAuth(token);
     next();
   } catch (err) {
